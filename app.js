@@ -93,3 +93,44 @@ var col=db.collection("schools").doc(uid).collection("students");
 function listenStudents(){
 db.collection("schools").doc(uid).collection("students")
 .orderBy("created").onSnapshot(function(s){students=[];
+s.forEach(function(d){var x=d.data();x.id=d.id;students.push(x)});
+el("count").textContent=students.length;var h="";
+students.forEach(function(x,i){h+="<div>"+(i+1)+". "+x.name+" ("+x.cls+") ";
+h+="<button class='blue' onclick=\"editOne('"+x.id+"')\">Edit</button>";
+h+="<button class='red' onclick=\"delOne('"+x.id+"')\">Delete</button></div>"});
+el("list").innerHTML=h},function(e){alert(e.message)})}
+function editOne(id){var s=null;
+students.forEach(function(x){if(x.id==id)s=x});if(!s)return;
+editingId=id;el("saveBtn").textContent="UPDATE STUDENT";
+el("sname").value=s.name;el("cls").value=s.cls;
+el("stream").value=s.stream||"";el("term").value=s.term;
+el("year").value=s.year;el("pos").value=s.pos||"";
+el("ct").value=s.ct||"";el("ht").value=s.ht||"";
+el("ct").dataset.manual=1;el("ht").dataset.manual=1;
+el("next").value=s.next||"";el("fees").value=s.fees||"";
+var map={};JSON.parse(s.subs||"[]").forEach(function(x){map[x[0]]=[x[1],x[2]]});
+buildRows(map);alert("Editing "+s.name)}
+function delOne(id){if(confirm("Delete?"))
+db.collection("schools").doc(uid).collection("students").doc(id).delete()}
+function newStudent(){editingId=null;
+el("saveBtn").textContent="SAVE STUDENT ONLINE";
+["sname","stream","pos","ct","ht","fees"].forEach(function(i){el(i).value=""});
+delete el("ct").dataset.manual;delete el("ht").dataset.manual;buildRows()}
+function printAll(){if(!students.length)return alert("No saved students");
+var h="";students.forEach(function(s){
+h+="<div class='page wrap'><header>";
+if(logoData)h+="<img src='"+logoData+"'>";
+h+="<h1>"+el("hName").textContent+"</h1><div class='motto'>"+el("hMotto").textContent+"</div>";
+h+="<div>"+el("hAddr").textContent+"</div><h2>STUDENT REPORT CARD</h2></header>";
+h+="<div class='grid'><div><b>Student:</b> "+s.name+"</div><div><b>Class:</b> "+s.cls+" "+(s.stream||"")+"</div>";
+h+="<div><b>Term:</b> "+s.term+" "+s.year+"</div><div><b>Position:</b> "+(s.pos||"")+"</div></div>";
+h+="<table><tr><th>Subject</th><th>MOT</th><th>EOT</th><th>Average</th><th>Grade</th><th>Remark</th></tr>";
+JSON.parse(s.subs).forEach(function(x){h+="<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td><td>"+x[3]+"</td><td>"+x[4]+"</td><td>"+x[5]+"</td></tr>"});
+h+="</table><div class='summary'><div class='box'>Total<br>"+s.total+"</div>";
+h+="<div class='box'>Overall<br>"+s.overall+"</div><div class='box'>Grade<br>"+s.points+"</div></div>";
+h+="<div class='grid'><div><b>Class Teacher:</b><br>"+(s.ct||"")+"</div>";
+h+="<div><b>Headteacher:</b><br>"+(s.ht||"")+"</div><div><b>Next Term:</b> "+(s.next||"")+"</div>";
+h+="<div><b>Fees:</b> "+(s.fees||"")+"</div></div></div>"});
+el("printAll").innerHTML=h;document.body.classList.add("all");
+window.print();setTimeout(function(){document.body.classList.remove("all")},1000)}
+buildRows();
