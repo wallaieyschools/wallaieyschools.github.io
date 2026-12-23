@@ -93,7 +93,9 @@ var col=db.collection("schools").doc(uid).collection("students");
 function listenStudents(){
 db.collection("schools").doc(uid).collection("students")
 .orderBy("created").onSnapshot(function(s){students=[];
-s.forEach(function(d){var x=d.data();x.id=d.id;students.push(x)});
+students.forEach(function(x){var g=students.filter(function(y){return y.cls==x.cls&&y.term==x.term&&y.year==x.year});
+var r=1;g.forEach(function(y){if(+y.overall>+x.overall)r++});
+x.pos=r+"/"+g.length});
 el("count").textContent=students.length;var h="";
 students.forEach(function(x,i){h+="<div>"+(i+1)+". "+x.name+" ("+x.cls+") ";
 h+="<button class='blue' onclick=\"editOne('"+x.id+"')\">Edit</button>";
