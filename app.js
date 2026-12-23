@@ -65,7 +65,7 @@ var m=r.querySelector(".m").value,e=r.querySelector(".e").value;
 r.classList.toggle("blank",m==""&&e=="");
 if(m==""&&e==""){r.querySelector(".a").textContent="-";
 r.querySelector(".g").textContent="-";r.querySelector(".r").textContent="-"}
-else{var a=((+m||0)+(+e||0))/2,g=grade(a);
+else{var a=(m!=""&&e!="")?((+m)+(+e))/2:(+m||+e),g=grade(a);
 r.querySelector(".a").textContent=a.toFixed(1);
 r.querySelector(".g").textContent=g[0];
 r.querySelector(".r").textContent=g[1];t+=a;n++;p+=g[2]}});
@@ -132,5 +132,5 @@ h+="<div class='grid'><div><b>Class Teacher:</b><br>"+(s.ct||"")+"</div>";
 h+="<div><b>Headteacher:</b><br>"+(s.ht||"")+"</div><div><b>Next Term:</b> "+(s.next||"")+"</div>";
 h+="<div><b>Fees:</b> "+(s.fees||"")+"</div></div></div>"});
 el("printAll").innerHTML=h;document.body.classList.add("all");
-window.print();setTimeout(function(){document.body.classList.remove("all")},1000)}
+window.onafterprint=function(){document.body.classList.remove("all")};window.print()}
 buildRows();
