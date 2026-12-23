@@ -1,7 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wallaiey Schools</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -13,9 +10,8 @@ body{font-family:Arial;margin:0;background:#eef2f7}
 header{text-align:center;border-bottom:4px double #14532d}
 header img{height:130px;max-width:95%;object-fit:contain}
 h1{color:#14532d;text-transform:uppercase;margin:3px;font-size:26px}
-h2{margin:3px;font-size:18px}
-.motto{font-style:italic;font-weight:bold}
-input,select,textarea{padding:10px;border:1px solid #aaa;border-radius:5px;width:100%;box-sizing:border-box;margin:4px 0 10px;background:#fff}
+h2{margin:3px}.motto{font-style:italic;font-weight:bold}
+input,select,textarea{padding:10px;border:1px solid #aaa;border-radius:5px;width:100%;box-sizing:border-box;margin:4px 0 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 label{font-weight:bold;font-size:13px}
 table{width:100%;border-collapse:collapse}
@@ -30,298 +26,65 @@ button{background:#14532d;color:#fff;border:0;padding:13px;border-radius:7px;fon
 .saved{background:#f0fdf4;border:1px solid #14532d;padding:10px;border-radius:8px}
 .saved button{width:auto;padding:6px 12px;margin:3px}
 .hide{display:none}#msg{color:red;font-weight:bold}
-@page{size:A4 portrait;margin:7mm}
-@media print{
-button,.note,.saved,#auth,#profile{display:none!important}
-body{background:#fff;font-size:10.5px}.wrap{padding:0;max-width:100%}
-header img{height:95px}h1{font-size:21px}h2{font-size:15px}
-.grid{gap:4px 18px;margin:5px 0}label{font-size:10px}
-input,select,textarea{border:0!important;padding:1px!important;margin:0!important;font-size:11px;appearance:none;-webkit-appearance:none}
-textarea{height:28px;resize:none}th,td{padding:3px 5px;font-size:10.5px}
-.summary{margin:6px 0}.box{padding:6px}.blank{display:none!important}
+@page{size:A4;margin:7mm}
+@media print{button,.note,.saved,#auth,#profile{display:none!important}
+body{background:#fff;font-size:10.5px}.wrap{padding:0}
+header img{height:95px}h1{font-size:21px}
+.grid{gap:4px 18px;margin:5px 0}
+input,select,textarea{border:0!important;padding:1px!important;margin:0!important;appearance:none;-webkit-appearance:none}
+textarea{height:28px}th,td{padding:3px 5px}
+.blank{display:none!important}
 body.all .wrap{display:none}body.all #printAll{display:block}
-.page{page-break-after:always;padding:0}
-}
-</style>
-</head>
-<body>
+.page{page-break-after:always;padding:0}}
+</style></head><body>
 <div class="wrap" id="auth">
-<h1 style="text-align:center">Wallaiey Schools V3</h1>
+<h1 style="text-align:center">Wallaiey Schools V4</h1>
 <h3 style="text-align:center">Report Card System</h3>
-<label>School Email</label>
-<input id="email" type="email">
-<label>Password</label>
-<input id="pass" type="password">
-<button type="button" onclick="signup()">CREATE SCHOOL ACCOUNT</button>
-<button type="button" onclick="login()">LOGIN</button>
-<p id="msg"></p>
-</div>
+<label>School Email</label><input id="email" type="email">
+<label>Password</label><input id="pass" type="password">
+<button onclick="signup()">CREATE SCHOOL ACCOUNT</button>
+<button onclick="login()">LOGIN</button><p id="msg"></p></div>
 <div class="wrap hide" id="app">
-<div id="profile">
-<h3>School Profile</h3>
-<div class="grid">
+<div id="profile"><h3>School Profile</h3><div class="grid">
 <div><label>School Name</label><input id="schName"></div>
 <div><label>Motto</label><input id="schMotto"></div>
 <div><label>Address</label><input id="schAddr"></div>
-<div><label>Phone</label><input id="schPhone"></div>
-</div>
-<label>Upload Logo / Banner</label>
+<div><label>Phone</label><input id="schPhone"></div></div>
+<label>Logo / Banner</label>
 <input type="file" accept="image/*" onchange="loadLogo(event)">
-<button type="button" onclick="saveProfile()">SAVE SCHOOL PROFILE</button>
-<button type="button" class="red" onclick="auth.signOut()">LOGOUT</button>
-<hr>
-</div>
-<header>
-<img id="logoImg">
-<h1 id="hName">School Name</h1>
-<div class="motto" id="hMotto"></div>
-<div id="hAddr"></div>
-<h2>STUDENT REPORT CARD</h2>
-</header>
+<button onclick="saveProfile()">SAVE SCHOOL PROFILE</button>
+<button class="red" onclick="auth.signOut()">LOGOUT</button><hr></div>
+<header><img id="logoImg"><h1 id="hName">School Name</h1>
+<div class="motto" id="hMotto"></div><div id="hAddr"></div>
+<h2>STUDENT REPORT CARD</h2></header>
 <div class="grid">
 <div><label>Student Name</label><input id="sname" oninput="calc()"></div>
-<div><label>Class</label>
-<select id="cls" onchange="buildRows()">
+<div><label>Class</label><select id="cls" onchange="buildRows()">
 <option>S.1</option><option>S.2</option><option>S.3</option>
-<option>S.4</option><option>S.5</option><option>S.6</option>
-</select></div>
+<option>S.4</option><option>S.5</option><option>S.6</option></select></div>
 <div><label>Stream</label><input id="stream"></div>
-<div><label>Term</label>
-<select id="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+<div><label>Term</label><select id="term">
+<option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
 <div><label>Year</label><input id="year" type="number" value="2026"></div>
-<div><label>Position</label><input id="pos"></div>
-</div>
+<div><label>Position</label><input id="pos"></div></div>
 <p class="note"><b>Leave subjects not taken blank.</b></p>
-<table>
-<thead><tr><th>Subject</th><th>MOT</th><th>EOT</th><th>Average</th><th>Grade</th><th>Remark</th></tr></thead>
-<tbody id="rows"></tbody>
-</table>
+<table><thead><tr><th>Subject</th><th>MOT</th><th>EOT</th>
+<th>Average</th><th>Grade</th><th>Remark</th></tr></thead>
+<tbody id="rows"></tbody></table>
 <div class="summary">
 <div class="box">Total<br><span id="total">0</span></div>
 <div class="box">Overall Average<br><span id="overall">0</span></div>
-<div class="box">Grade / Points<br><span id="points">-</span></div>
-</div>
+<div class="box">Grade / Points<br><span id="points">-</span></div></div>
 <div class="grid">
-<div><label>Class Teacher Comment</label><textarea id="ct" rows="2" oninput="this.dataset.manual=1"></textarea></div>
-<div><label>Headteacher Comment</label><textarea id="ht" rows="2" oninput="this.dataset.manual=1"></textarea></div>
-<div><label>Next Term Begins</label><input id="next" type="date"></div>
-<div><label>Fees Balance UGX</label><input id="fees"></div>
-</div>
-<button type="button" id="saveBtn" onclick="saveStudent()">SAVE STUDENT ONLINE</button>
-<div class="saved"><b>Saved Students: <span id="count">0</span></b><div id="list"></div></div>
-<button type="button" onclick="printAll()">PRINT ALL SAVED</button>
-<button type="button" onclick="window.print()">PRINT THIS ONE</button>
-<button type="button" class="blue" onclick="newStudent()">NEW STUDENT</button>
-</div>
-<div id="printAll"></div>
-<script>
-window.onerror=function(m){alert("Error: "+m)};
-function el(id){return document.getElementById(id)}
-var config={
-apiKey:"AIzaSyA2w-RphYmoxXtqfvbQ7kDWAFzSzXiOmUk",
-authDomain:"wallaiey-schools.firebaseapp.com",
-projectId:"wallaiey-schools",
-storageBucket:"wallaiey-schools.firebasestorage.app",
-messagingSenderId:"730776389482",
-appId:"1:730776389482:web:3600702d3acb70ea548713"
-};
-firebase.initializeApp(config);
-var auth=firebase.auth();
-var db=firebase.firestore();
-var uid=null,logoData="",students=[],editingId=null;
-var subjects=["English","Mathematics","General Paper*","Subsidiary ICT*","Subsidiary Mathematics*","Biology","Chemistry","Physics","Geography","History","CRE / Divinity","Agriculture","ICT","Literature","Kiswahili","IPS","Economics*","Entrepreneurship"];
-function isA(){return el("cls").value=="S.5"||el("cls").value=="S.6"}
-function signup(){
-el("msg").textContent="Please wait...";
-auth.createUserWithEmailAndPassword(el("email").value.trim(),el("pass").value)
-.catch(function(e){el("msg").textContent=e.message;alert(e.message)});
-}
-function login(){
-el("msg").textContent="Please wait...";
-auth.signInWithEmailAndPassword(el("email").value.trim(),el("pass").value)
-.catch(function(e){el("msg").textContent=e.message;alert(e.message)});
-}
-auth.onAuthStateChanged(function(u){
-uid=u?u.uid:null;
-el("auth").classList.toggle("hide",!!u);
-el("app").classList.toggle("hide",!u);
-if(u){
-db.collection("schools").doc(uid).get().then(function(d){
-if(d.exists)applyProfile(d.data());
-});
-listenStudents();
-}
-});
-function loadLogo(e){
-var f=e.target.files[0],img=new Image(),r=new FileReader();
-r.onload=function(){
-img.onload=function(){
-var c=document.createElement("canvas");
-var s=Math.min(1,900/img.width);
-c.width=img.width*s;c.height=img.height*s;
-c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-logoData=c.toDataURL("image/png");
-el("logoImg").src=logoData;
-el("logoImg").style.display="inline";
-alert("Logo loaded, tap SAVE SCHOOL PROFILE");
-};
-img.src=r.result;
-};
-r.readAsDataURL(f);
-}
-function saveProfile(){
-var p={name:el("schName").value,motto:el("schMotto").value,
-addr:el("schAddr").value,phone:el("schPhone").value,logo:logoData};
-db.collection("schools").doc(uid).set(p,{merge:true}).then(function(){
-applyProfile(p);alert("School profile saved");
-}).catch(function(e){alert(e.message)});
-}
-function applyProfile(p){
-el("schName").value=p.name||"";
-el("schMotto").value=p.motto||"";
-el("schAddr").value=p.addr||"";
-el("schPhone").value=p.phone||"";
-logoData=p.logo||"";
-el("logoImg").src=logoData;
-el("logoImg").style.display=logoData?"inline":"none";
-el("hName").textContent=p.name||"School Name";
-el("hMotto").textContent=p.motto||"";
-el("hAddr").textContent=(p.addr||"")+(p.phone?" | "+p.phone:"");
-}
-function buildRows(data){
-var old=data||{},html="";
-subjects.forEach(function(s){
-if(!isA()&&s.endsWith("*"))return;
-var n=s.replace("*",""),v=old[n]||["",""];
-html+="<tr><td>"+n+"</td>";
-html+="<td><input type='number' class='m' value='"+v[0]+"' oninput='calc()'></td>";
-html+="<td><input type='number' class='e' value='"+v[1]+"' oninput='calc()'></td>";
-html+="<td class='a'>-</td><td class='g'>-</td><td class='r'>-</td></tr>";
-});
-el("rows").innerHTML=html;
-calc();
-}
-function grade(v){
-if(isA()){
-if(v>=80)return["A","6 Points",6];
-if(v>=70)return["B","5 Points",5];
-if(v>=60)return["C","4 Points",4];
-if(v>=50)return["D","3 Points",3];
-if(v>=40)return["E","2 Points",2];
-if(v>=35)return["O","1 Point",1];
-return["F","0 Points",0];
-}
-if(v>=80)return["A","Exceptional",0];
-if(v>=70)return["B","Outstanding",0];
-if(v>=60)return["C","Satisfactory",0];
-if(v>=50)return["D","Basic",0];
-return["E","Elementary",0];
-}
-function calc(){
-var t=0,n=0,p=0;
-document.querySelectorAll("#rows tr").forEach(function(row){
-var m=row.querySelector(".m").value;
-var e=row.querySelector(".e").value;
-row.classList.toggle("blank",m==""&&e=="");
-if(m==""&&e==""){
-row.querySelector(".a").textContent="-";
-row.querySelector(".g").textContent="-";
-row.querySelector(".r").textContent="-";
-}else{
-var avg=((+m||0)+(+e||0))/2;
-var g=grade(avg);
-row.querySelector(".a").textContent=avg.toFixed(1);
-row.querySelector(".g").textContent=g[0];
-row.querySelector(".r").textContent=g[1];
-t+=avg;n++;p+=g[2];
-}
-});
-el("total").textContent=t.toFixed(1);
-el("overall").textContent=n?(t/n).toFixed(1):0;
-el("points").textContent=n?(isA()?p+" Points":grade(t/n)[0]+" "+grade(t/n)[1]):"-";
-if(n&&!el("ct").dataset.manual)
-el("ct").value=(el("sname").value.split(" ")[0]||"")+", "+grade(t/n)[1].toLowerCase()+" performance. Keep working hard.";
-if(n&&!el("ht").dataset.manual)
-el("ht").value=grade(t/n)[1]+" performance.";
-}
-function saveStudent(){
-if(!el("sname").value.trim()){alert("Enter student name");return}
-calc();
-var subs=[];
-document.querySelectorAll("#rows tr").forEach(function(r){
-var m=r.querySelector(".m").value;
-var e=r.querySelector(".e").value;
-if(m!=""||e!="")subs.push([r.cells[0].textContent,m,e,
-r.querySelector(".a").textContent,
-r.querySelector(".g").textContent,
-r.querySelector(".r").textContent]);
-});
-var data={name:el("sname").value,cls:el("cls").value,
-stream:el("stream").value,term:el("term").value,
-year:el("year").value,pos:el("pos").value,subs:subs,
-total:el("total").textContent,overall:el("overall").textContent,
-points:el("points").textContent,ct:el("ct").value,ht:el("ht").value,
-next:el("next").value,fees:el("fees").value,created:Date.now()};
-var col=db.collection("schools").doc(uid).collection("students");
-var job=editingId?col.doc(editingId).set(data):col.add(data);
-job.then(function(){alert("Saved online");newStudent()})
-.catch(function(e){alert(e.message)});
-}
-function listenStudents(){
-db.collection("schools").doc(uid).collection("students")
-.orderBy("created").onSnapshot(function(s){
-students=[];
-s.forEach(function(d){
-var x=d.data();x.id=d.id;students.push(x);
-});
-el("count").textContent=students.length;
-var html="";
-students.forEach(function(x,i){
-html+="<div>"+(i+1)+". "+x.name+" ("+x.cls+") ";
-html+="<button type='button' class='blue' onclick=\"editOne('"+x.id+"')\">Edit</button>";
-html+="<button type='button' class='red' onclick=\"delOne('"+x.id+"')\">Delete</button></div>";
-});
-el("list").innerHTML=html;
-},function(e){alert(e.message)});
-}
-function editOne(id){
-var s=null;
-students.forEach(function(x){if(x.id==id)s=x});
-if(!s)return;
-editingId=id;
-el("saveBtn").textContent="UPDATE STUDENT";
-el("sname").value=s.name;el("cls").value=s.cls;
-el("stream").value=s.stream||"";el("term").value=s.term;
-el("year").value=s.year;el("pos").value=s.pos||"";
-el("ct").value=s.ct||"";el("ht").value=s.ht||"";
-el("ct").dataset.manual=1;el("ht").dataset.manual=1;
-el("next").value=s.next||"";el("fees").value=s.fees||"";
-var map={};
-(s.subs||[]).forEach(function(x){map[x[0]]=[x[1],x[2]]});
-buildRows(map);
-alert("Editing "+s.name);
-}
-function delOne(id){
-if(confirm("Delete?"))
-db.collection("schools").doc(uid).collection("students").doc(id).delete();
-}
-function newStudent(){
-editingId=null;
-el("saveBtn").textContent="SAVE STUDENT ONLINE";
-["sname","stream","pos","ct","ht","fees"].forEach(function(i){el(i).value=""});
-delete el("ct").dataset.manual;
-delete el("ht").dataset.manual;
-buildRows();
-}
-function printAll(){
-if(!students.length){alert("No saved students");return}
-var html="";
-students.forEach(function(s){
-html+="<div class='page wrap'><header>";
-if(logoData)html+="<img src='"+logoData+"'>";
-html+="<h1>"+el("hName").textContent+"</h1>";
-html+="<div class='motto'>"+el("hMotto").textContent+"</div>";
-html+="<div>"+el("hAddr").textContent+"</div>";
-html+="<h2>STUDENT REPORT CARD</h2></header>";
-html+="<div class='grid'><div><b>Student:</b> "+s.name+"</div>";
-html+="<div><b>Class:</b> "+s.cl
+<div><label>Class Teacher</label><textarea id="ct" rows="2" oninput="this.dataset.manual=1"></textarea></div>
+<div><label>Headteacher</label><textarea id="ht" rows="2" oninput="this.dataset.manual=1"></textarea></div>
+<div><label>Next Term</label><input id="next" type="date"></div>
+<div><label>Fees Balance</label><input id="fees"></div></div>
+<button id="saveBtn" onclick="saveStudent()">SAVE STUDENT ONLINE</button>
+<div class="saved"><b>Saved: <span id="count">0</span></b><div id="list"></div></div>
+<button onclick="printAll()">PRINT ALL SAVED</button>
+<button onclick="window.print()">PRINT THIS ONE</button>
+<button class="blue" onclick="newStudent()">NEW STUDENT</button>
+</div><div id="printAll"></div>
+<script src="app.js?v=4"></script>
+</body></html>
