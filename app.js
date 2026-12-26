@@ -43,12 +43,13 @@ el("logoImg").style.display=logoData?"inline":"none";
 el("hName").textContent=p.name||"School Name";
 el("hMotto").textContent=p.motto||"";
 el("hAddr").textContent=(p.addr||"")+(p.phone?" | "+p.phone:"")}
+function saveIni(i){localStorage.setItem("ini_"+el("cls").value+"_"+i.closest("tr").cells[0].textContent,i.value)}function buildRows(data){var old=data||{},h="";
 function buildRows(data){var old=data||{},h="";
 subjects.forEach(function(s){if(!isA()&&s.endsWith("*"))return;
 var n=s.replace("*",""),v=old[n]||["",""];
 h+="<tr><td>"+n+"</td><td><input type='number' class='m' value='"+v[0]+"' oninput='calc()'></td>";
 h+="<td><input type='number' class='e' value='"+v[1]+"' oninput='calc()'></td>";
-h+="<td class='a'>-</td><td class='g'>-</td><td class='r'>-</td><td><input class='ini' style='width:45px;text-align:center' placeholder='-'></td></tr>"});
+h+="<td class='a'>-</td><td class='g'>-</td><td class='r'>-</td><td><input class='ini' style='width:45px;text-align:center' value='"+(v[2]||localStorage.getItem("ini_"+el("cls").value+"_"+n)||"")+"' oninput='saveIni(this)' placeholder='-'></td></tr>"});
 el("rows").innerHTML=h;calc()}
 function grade(v){if(isA()){
 if(v>=80)return["A","6 Points",6];if(v>=70)return["B","5 Points",5];
