@@ -74,7 +74,7 @@ el("overall").textContent=n?(t/n).toFixed(1):0;
 el("points").textContent=n?(isA()?p+" Points":grade(t/n)[0]+" "+grade(t/n)[1]):"-";
 var o=n?t/n:0;
 el("ct").value=o>=80?"Excellent performance. Keep it up.":o>=70?"Very good performance. Aim higher.":o>=60?"Good performance. More effort needed.":o>=50?"Fair performance. Work harder, especially in weak subjects.":"Weak performance. Serious improvement and remedial work needed.";
-el("ht").value=o>=80?"Excellent performance. Keep it up.":o>=70?"Very good performance.":o>=60?"Good performance. More effort required.":o>=50?"Fair performance. More effort required.":"Weak performance. Remedial work required.";
+el("ht").value=o>=80?"Excellent performance. Keep it up.":o>=70?"Very good performance.":o>=60?"Good performance. More effort required.":o>=50?"Fair performance. More effort required.":"Weak performance. Remedial work required.";}
 function saveStudent(){if(!el("sname").value.trim())return alert("Enter name");
 calc();var subs=[];
 document.querySelectorAll("#rows tr").forEach(function(r){
