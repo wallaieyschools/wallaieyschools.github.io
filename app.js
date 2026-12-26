@@ -44,7 +44,6 @@ el("hName").textContent=p.name||"School Name";
 el("hMotto").textContent=p.motto||"";
 el("hAddr").textContent=(p.addr||"")+(p.phone?" | "+p.phone:"")}
 function saveIni(i){localStorage.setItem("ini_"+el("cls").value+"_"+i.closest("tr").cells[0].textContent,i.value)}function buildRows(data){var old=data||{},h="";
-function buildRows(data){var old=data||{},h="";
 subjects.forEach(function(s){if(!isA()&&s.endsWith("*"))return;
 var n=s.replace("*",""),v=old[n]||["",""];
 h+="<tr><td>"+n+"</td><td><input type='number' class='m' value='"+v[0]+"' oninput='calc()'></td>";
