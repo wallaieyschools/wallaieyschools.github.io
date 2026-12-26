@@ -48,7 +48,7 @@ subjects.forEach(function(s){if(!isA()&&s.endsWith("*"))return;
 var n=s.replace("*",""),v=old[n]||["",""];
 h+="<tr><td>"+n+"</td><td><input type='number' class='m' value='"+v[0]+"' oninput='calc()'></td>";
 h+="<td><input type='number' class='e' value='"+v[1]+"' oninput='calc()'></td>";
-h+="<td class='a'>-</td><td class='g'>-</td><td class='r'>-</td></tr>"});
+h+="<td class='a'>-</td><td class='g'>-</td><td class='r'>-</td><td><input class='ini' style='width:45px;text-align:center' placeholder='-'></td></tr>"});
 el("rows").innerHTML=h;calc()}
 function grade(v){if(isA()){
 if(v>=80)return["A","6 Points",6];if(v>=70)return["B","5 Points",5];
@@ -72,8 +72,9 @@ r.querySelector(".r").textContent=g[1];t+=a;n++;p+=g[2]}});
 el("total").textContent=t.toFixed(1);
 el("overall").textContent=n?(t/n).toFixed(1):0;
 el("points").textContent=n?(isA()?p+" Points":grade(t/n)[0]+" "+grade(t/n)[1]):"-";
-if(n&&!el("ct").dataset.manual)el("ct").value=(el("sname").value.split(" ")[0]||"")+", "+grade(t/n)[1].toLowerCase()+" performance. Keep working hard.";
-if(n&&!el("ht").dataset.manual)el("ht").value=grade(t/n)[1]+" performance."}
+var o=n?t/n:0;
+el("ct").value=o>=80?"Excellent performance. Keep it up.":o>=70?"Very good performance. Aim higher.":o>=60?"Good performance. More effort needed.":o>=50?"Fair performance. Work harder, especially in weak subjects.":"Weak performance. Serious improvement and remedial work needed.";
+el("ht").value=o>=80?"Excellent performance. Keep it up.":o>=70?"Very good performance.":o>=60?"Good performance. More effort required.":o>=50?"Fair performance. More effort required.":"Weak performance. Remedial work required.";
 function saveStudent(){if(!el("sname").value.trim())return alert("Enter name");
 calc();var subs=[];
 document.querySelectorAll("#rows tr").forEach(function(r){
