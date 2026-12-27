@@ -81,7 +81,7 @@ document.querySelectorAll("#rows tr").forEach(function(r){
 var m=r.querySelector(".m").value,e=r.querySelector(".e").value;
 if(m!=""||e!="")subs.push([r.cells[0].textContent,m,e,
 r.querySelector(".a").textContent,r.querySelector(".g").textContent,
-r.querySelector(".r").textContent])});
+r.querySelector(".r").textContent,r.querySelector(".ini").value])});
 var d={name:el("sname").value,cls:el("cls").value,stream:el("stream").value,
 term:el("term").value,year:el("year").value,pos:el("pos").value,subs:JSON.stringify(subs),
 total:el("total").textContent,overall:el("overall").textContent,
@@ -127,8 +127,8 @@ h+="<h1>"+el("hName").textContent+"</h1><div class='motto'>"+el("hMotto").textCo
 h+="<div>"+el("hAddr").textContent+"</div><h2>STUDENT REPORT CARD</h2></header>";
 h+="<div class='grid'><div><b>Student:</b> "+s.name+"</div><div><b>Class:</b> "+s.cls+" "+(s.stream||"")+"</div>";
 h+="<div><b>Term:</b> "+s.term+" "+s.year+"</div><div><b>Position:</b> "+(s.pos||"")+"</div></div>";
-h+="<table><tr><th>Subject</th><th>MOT</th><th>EOT</th><th>Average</th><th>Grade</th><th>Remark</th></tr>";
-JSON.parse(s.subs).forEach(function(x){h+="<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td><td>"+x[3]+"</td><td>"+x[4]+"</td><td>"+x[5]+"</td></tr>"});
+h+="<table><tr><th>Subject</th><th>MOT</th><th>EOT</th><th>Average</th><th>Grade</th><th>Remark</th><th>Teacher</th></tr>";
+JSON.parse(s.subs).forEach(function(x){h+="<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td><td>"+x[3]+"</td><td>"+x[4]+"</td>"<td>"+x[5]+"</td><td>"+(x[6]||localStorage.getItem("ini_"+s.cls+"_"+x[0])||"")+"</td></tr>"});
 h+="</table><div class='summary'><div class='box'>Total<br>"+s.total+"</div>";
 h+="<div class='box'>Overall<br>"+s.overall+"</div><div class='box'>Grade<br>"+s.points+"</div></div>";
 h+="<div class='grid'><div><b>Class Teacher:</b><br>"+(s.ct||"")+"</div>";
